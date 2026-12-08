@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_task_form_siakad" model="ir.ui.view">
+        <field name="name">project.task.form.siakad</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="(//field[@name='tag_ids'])[1]" position="after">
+                <field name="sprint_id"/>
+                <field name="requirement_id"/>
+                <field name="carry_count"/>
+                <field name="done_date"/>
+                <field name="delay_days"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_search_siakad" model="ir.ui.view">
+        <field name="name">project.task.search.siakad</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="sprint_id"/>
+                <filter name="siakad_late" string="Terlambat (selesai lewat rencana)" domain="[('is_late', '=', True)]"/>
+                <filter name="group_sprint" string="Sprint" context="{'group_by': 'sprint_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_pivot_siakad" model="ir.ui.view">
+        <field name="name">project.task.pivot.siakad</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <pivot string="Analisis Sprint (RQ2)">
+                <field name="sprint_id" type="row"/>
+                <field name="stage_id" type="col"/>
+                <field name="delay_days" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_siakad_kanban" model="ir.actions.act_window">
+        <field name="name">Papan Kanban Sprint</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">kanban,list,form,pivot</field>
+        <field name="domain" eval="[('project_id', '=', ref('siakad_odoo.project_siakad'))]"/>
+        <field name="context" eval="{'default_project_id': ref('siakad_odoo.project_siakad'), 'search_default_group_sprint': 0}"/>
+    </record>
+    <record id="action_siakad_task_analysis" model="ir.actions.act_window">
+        <field name="name">Analisis Tugas per Sprint</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_task_pivot_siakad')})]"/>
+        <field name="domain" eval="[('project_id', '=', ref('siakad_odoo.project_siakad'))]"/>
+    </record>
+</odoo>

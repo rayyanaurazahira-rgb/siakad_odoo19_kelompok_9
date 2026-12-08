@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Mata kuliah -->
+    <record id="view_course_list" model="ir.ui.view">
+        <field name="name">siakad.course.list</field>
+        <field name="model">siakad.course</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/><field name="name"/><field name="sks"/><field name="semester"/>
+                <field name="prerequisite_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_course_form" model="ir.ui.view">
+        <field name="name">siakad.course.form</field>
+        <field name="model">siakad.course</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group><field name="code"/><field name="name"/><field name="active"/></group>
+                        <group><field name="sks"/><field name="semester"/></group>
+                    </group>
+                    <group><field name="prerequisite_ids" widget="many2many_tags"/></group>
+                    <field name="description" placeholder="Deskripsi mata kuliah"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_course_search" model="ir.ui.view">
+        <field name="name">siakad.course.search</field>
+        <field name="model">siakad.course</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="code"/><field name="name"/>
+                <filter name="inactive" string="Diarsipkan" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter name="by_sem" string="Semester" context="{'group_by': 'semester'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_course" model="ir.actions.act_window">
+        <field name="name">Mata Kuliah</field>
+        <field name="res_model">siakad.course</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Dosen -->
+    <record id="view_lecturer_list" model="ir.ui.view">
+        <field name="name">siakad.lecturer.list</field>
+        <field name="model">siakad.lecturer</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="nidn"/><field name="email"/><field name="user_id"/></list>
+        </field>
+    </record>
+    <record id="view_lecturer_form" model="ir.ui.view">
+        <field name="name">siakad.lecturer.form</field>
+        <field name="model">siakad.lecturer</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group><field name="name"/><field name="nidn"/><field name="active"/></group>
+                        <group><field name="email"/><field name="user_id"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Mahasiswa Wali">
+                            <field name="student_ids"><list><field name="nim"/><field name="name"/><field name="angkatan"/></list></field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_lecturer" model="ir.actions.act_window">
+        <field name="name">Dosen</field>
+        <field name="res_model">siakad.lecturer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Mahasiswa -->
+    <record id="view_student_list" model="ir.ui.view">
+        <field name="name">siakad.student.list</field>
+        <field name="model">siakad.student</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="nim"/><field name="name"/><field name="angkatan"/><field name="lecturer_id"/>
+                <field name="total_sks_lulus"/><field name="ipk"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_student_form" model="ir.ui.view">
+        <field name="name">siakad.student.form</field>
+        <field name="model">siakad.student</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_print_transcript" type="object" string="Cetak Transkrip" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group><field name="name"/><field name="nim"/><field name="angkatan"/><field name="active"/></group>
+                        <group><field name="email"/><field name="user_id"/><field name="lecturer_id"/>
+                            <field name="total_sks_lulus"/><field name="ipk"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Riwayat KRS">
+                            <field name="krs_ids" readonly="1">
+                                <list><field name="name"/><field name="period_id"/><field name="total_sks"/><field name="ips"/><field name="state"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_student_search" model="ir.ui.view">
+        <field name="name">siakad.student.search</field>
+        <field name="model">siakad.student</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="nim"/><field name="name"/><field name="lecturer_id"/>
+                <separator/>
+                <filter name="by_angkatan" string="Angkatan" context="{'group_by': 'angkatan'}"/>
+                    <filter name="by_wali" string="Dosen Wali" context="{'group_by': 'lecturer_id'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_student" model="ir.actions.act_window">
+        <field name="name">Mahasiswa</field>
+        <field name="res_model">siakad.student</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Skala nilai -->
+    <record id="view_scale_list" model="ir.ui.view">
+        <field name="name">siakad.grade.scale.list</field>
+        <field name="model">siakad.grade.scale</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="letter"/><field name="min_score"/><field name="point"/></list>
+        </field>
+    </record>
+    <record id="action_scale" model="ir.actions.act_window">
+        <field name="name">Skala Nilai</field>
+        <field name="res_model">siakad.grade.scale</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

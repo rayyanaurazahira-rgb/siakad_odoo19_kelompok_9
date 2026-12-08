@@ -1,0 +1,1508 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="user_akademik" model="res.users">
+        <field name="name">Admin Akademik</field>
+        <field name="login">akademik</field>
+        <field name="password">siakad123</field>
+        <field name="email">akademik@siakad.example</field>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('siakad_odoo.group_siakad_admin'))]"/>
+    </record>
+    <record id="user_dosen1" model="res.users">
+        <field name="name">Dr. Budi Santoso</field>
+        <field name="login">dosen1</field>
+        <field name="password">siakad123</field>
+        <field name="email">dosen1@siakad.example</field>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('siakad_odoo.group_siakad_lecturer'))]"/>
+    </record>
+    <record id="user_dosen2" model="res.users">
+        <field name="name">Siti Rahma, M.Kom.</field>
+        <field name="login">dosen2</field>
+        <field name="password">siakad123</field>
+        <field name="email">dosen2@siakad.example</field>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('siakad_odoo.group_siakad_lecturer'))]"/>
+    </record>
+    <record id="lec1" model="siakad.lecturer">
+        <field name="name">Dr. Budi Santoso</field>
+        <field name="nidn">0401018001</field>
+        <field name="user_id" ref="user_dosen1"/>
+    </record>
+    <record id="lec2" model="siakad.lecturer">
+        <field name="name">Siti Rahma, M.Kom.</field>
+        <field name="nidn">0412059002</field>
+        <field name="user_id" ref="user_dosen2"/>
+    </record>
+    <record id="lec3" model="siakad.lecturer">
+        <field name="name">Andi Wijaya, M.T.</field>
+        <field name="nidn">0420078503</field>
+    </record>
+    <record id="user_mhs1" model="res.users">
+        <field name="name">Ahmad Fauzi</field>
+        <field name="login">mhs1</field>
+        <field name="password">siakad123</field>
+        <field name="email">mhs1@siakad.example</field>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('siakad_odoo.group_siakad_student'))]"/>
+    </record>
+    <record id="stu1" model="siakad.student">
+        <field name="name">Ahmad Fauzi</field>
+        <field name="nim">2024001</field>
+        <field name="angkatan">2024</field>
+        <field name="user_id" ref="user_mhs1"/>
+        <field name="lecturer_id" ref="lec1"/>
+    </record>
+    <record id="user_mhs2" model="res.users">
+        <field name="name">Bunga Lestari</field>
+        <field name="login">mhs2</field>
+        <field name="password">siakad123</field>
+        <field name="email">mhs2@siakad.example</field>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('siakad_odoo.group_siakad_student'))]"/>
+    </record>
+    <record id="stu2" model="siakad.student">
+        <field name="name">Bunga Lestari</field>
+        <field name="nim">2024002</field>
+        <field name="angkatan">2024</field>
+        <field name="user_id" ref="user_mhs2"/>
+        <field name="lecturer_id" ref="lec1"/>
+    </record>
+    <record id="user_mhs3" model="res.users">
+        <field name="name">Citra Dewi</field>
+        <field name="login">mhs3</field>
+        <field name="password">siakad123</field>
+        <field name="email">mhs3@siakad.example</field>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('siakad_odoo.group_siakad_student'))]"/>
+    </record>
+    <record id="stu3" model="siakad.student">
+        <field name="name">Citra Dewi</field>
+        <field name="nim">2024003</field>
+        <field name="angkatan">2024</field>
+        <field name="user_id" ref="user_mhs3"/>
+        <field name="lecturer_id" ref="lec1"/>
+    </record>
+    <record id="user_mhs4" model="res.users">
+        <field name="name">Dimas Pratama</field>
+        <field name="login">mhs4</field>
+        <field name="password">siakad123</field>
+        <field name="email">mhs4@siakad.example</field>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('siakad_odoo.group_siakad_student'))]"/>
+    </record>
+    <record id="stu4" model="siakad.student">
+        <field name="name">Dimas Pratama</field>
+        <field name="nim">2024004</field>
+        <field name="angkatan">2024</field>
+        <field name="user_id" ref="user_mhs4"/>
+        <field name="lecturer_id" ref="lec2"/>
+    </record>
+    <record id="user_mhs5" model="res.users">
+        <field name="name">Eka Putri</field>
+        <field name="login">mhs5</field>
+        <field name="password">siakad123</field>
+        <field name="email">mhs5@siakad.example</field>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('siakad_odoo.group_siakad_student'))]"/>
+    </record>
+    <record id="stu5" model="siakad.student">
+        <field name="name">Eka Putri</field>
+        <field name="nim">2024005</field>
+        <field name="angkatan">2024</field>
+        <field name="user_id" ref="user_mhs5"/>
+        <field name="lecturer_id" ref="lec2"/>
+    </record>
+    <record id="user_mhs6" model="res.users">
+        <field name="name">Fajar Nugroho</field>
+        <field name="login">mhs6</field>
+        <field name="password">siakad123</field>
+        <field name="email">mhs6@siakad.example</field>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('siakad_odoo.group_siakad_student'))]"/>
+    </record>
+    <record id="stu6" model="siakad.student">
+        <field name="name">Fajar Nugroho</field>
+        <field name="nim">2024006</field>
+        <field name="angkatan">2024</field>
+        <field name="user_id" ref="user_mhs6"/>
+        <field name="lecturer_id" ref="lec2"/>
+    </record>
+    <record id="crs_if101" model="siakad.course">
+        <field name="code">IF101</field>
+        <field name="name">Algoritma dan Pemrograman</field>
+        <field name="sks">3</field>
+        <field name="semester">1</field>
+    </record>
+    <record id="crs_if102" model="siakad.course">
+        <field name="code">IF102</field>
+        <field name="name">Matematika Diskrit</field>
+        <field name="sks">3</field>
+        <field name="semester">1</field>
+    </record>
+    <record id="crs_if103" model="siakad.course">
+        <field name="code">IF103</field>
+        <field name="name">Pengantar Teknologi Informasi</field>
+        <field name="sks">2</field>
+        <field name="semester">1</field>
+    </record>
+    <record id="crs_if104" model="siakad.course">
+        <field name="code">IF104</field>
+        <field name="name">Basis Data</field>
+        <field name="sks">3</field>
+        <field name="semester">2</field>
+        <field name="prerequisite_ids" eval="[(6, 0, [ref('crs_if101')])]"/>
+    </record>
+    <record id="crs_if105" model="siakad.course">
+        <field name="code">IF105</field>
+        <field name="name">Struktur Data</field>
+        <field name="sks">3</field>
+        <field name="semester">2</field>
+        <field name="prerequisite_ids" eval="[(6, 0, [ref('crs_if101')])]"/>
+    </record>
+    <record id="crs_if106" model="siakad.course">
+        <field name="code">IF106</field>
+        <field name="name">Sistem Operasi</field>
+        <field name="sks">3</field>
+        <field name="semester">2</field>
+    </record>
+    <record id="crs_if201" model="siakad.course">
+        <field name="code">IF201</field>
+        <field name="name">Pemrograman Web</field>
+        <field name="sks">3</field>
+        <field name="semester">3</field>
+        <field name="prerequisite_ids" eval="[(6, 0, [ref('crs_if104')])]"/>
+    </record>
+    <record id="crs_if202" model="siakad.course">
+        <field name="code">IF202</field>
+        <field name="name">Rekayasa Perangkat Lunak</field>
+        <field name="sks">3</field>
+        <field name="semester">3</field>
+        <field name="prerequisite_ids" eval="[(6, 0, [ref('crs_if105')])]"/>
+    </record>
+    <record id="crs_if203" model="siakad.course">
+        <field name="code">IF203</field>
+        <field name="name">Sistem Informasi dan ERP</field>
+        <field name="sks">3</field>
+        <field name="semester">3</field>
+        <field name="prerequisite_ids" eval="[(6, 0, [ref('crs_if104')])]"/>
+    </record>
+    <record id="per1" model="siakad.period">
+        <field name="name">Ganjil 2025/2026</field>
+        <field name="code">2025-1</field>
+        <field name="date_start">2025-08-25</field>
+        <field name="date_end">2026-01-16</field>
+        <field name="state">tutup</field>
+        <field name="max_sks">24</field>
+    </record>
+    <record id="per2" model="siakad.period">
+        <field name="name">Genap 2025/2026</field>
+        <field name="code">2025-2</field>
+        <field name="date_start">2026-02-23</field>
+        <field name="date_end">2026-06-26</field>
+        <field name="state">tutup</field>
+        <field name="max_sks">24</field>
+    </record>
+    <record id="per3" model="siakad.period">
+        <field name="name">Ganjil 2026/2027</field>
+        <field name="code">2026-1</field>
+        <field name="date_start">2026-08-31</field>
+        <field name="date_end">2027-01-15</field>
+        <field name="state">krs</field>
+        <field name="max_sks">24</field>
+    </record>
+    <record id="cl101" model="siakad.class">
+        <field name="course_id" ref="crs_if101"/>
+        <field name="period_id" ref="per1"/>
+        <field name="lecturer_id" ref="lec1"/>
+        <field name="section">A</field>
+        <field name="day">1</field>
+        <field name="time_start">8.0</field>
+        <field name="time_end">10.0</field>
+        <field name="room">R-101</field>
+        <field name="quota">40</field>
+    </record>
+    <record id="cl102" model="siakad.class">
+        <field name="course_id" ref="crs_if102"/>
+        <field name="period_id" ref="per1"/>
+        <field name="lecturer_id" ref="lec2"/>
+        <field name="section">A</field>
+        <field name="day">2</field>
+        <field name="time_start">8.0</field>
+        <field name="time_end">10.0</field>
+        <field name="room">R-102</field>
+        <field name="quota">40</field>
+    </record>
+    <record id="cl103" model="siakad.class">
+        <field name="course_id" ref="crs_if103"/>
+        <field name="period_id" ref="per1"/>
+        <field name="lecturer_id" ref="lec3"/>
+        <field name="section">A</field>
+        <field name="day">3</field>
+        <field name="time_start">8.0</field>
+        <field name="time_end">10.0</field>
+        <field name="room">R-103</field>
+        <field name="quota">40</field>
+    </record>
+    <record id="cl104" model="siakad.class">
+        <field name="course_id" ref="crs_if104"/>
+        <field name="period_id" ref="per2"/>
+        <field name="lecturer_id" ref="lec1"/>
+        <field name="section">A</field>
+        <field name="day">1</field>
+        <field name="time_start">8.0</field>
+        <field name="time_end">10.0</field>
+        <field name="room">R-104</field>
+        <field name="quota">40</field>
+    </record>
+    <record id="cl105" model="siakad.class">
+        <field name="course_id" ref="crs_if105"/>
+        <field name="period_id" ref="per2"/>
+        <field name="lecturer_id" ref="lec2"/>
+        <field name="section">A</field>
+        <field name="day">2</field>
+        <field name="time_start">10.0</field>
+        <field name="time_end">12.0</field>
+        <field name="room">R-105</field>
+        <field name="quota">40</field>
+    </record>
+    <record id="cl106" model="siakad.class">
+        <field name="course_id" ref="crs_if106"/>
+        <field name="period_id" ref="per2"/>
+        <field name="lecturer_id" ref="lec3"/>
+        <field name="section">A</field>
+        <field name="day">3</field>
+        <field name="time_start">8.0</field>
+        <field name="time_end">10.0</field>
+        <field name="room">R-106</field>
+        <field name="quota">40</field>
+    </record>
+    <record id="cl201" model="siakad.class">
+        <field name="course_id" ref="crs_if201"/>
+        <field name="period_id" ref="per3"/>
+        <field name="lecturer_id" ref="lec1"/>
+        <field name="section">A</field>
+        <field name="day">4</field>
+        <field name="time_start">8.0</field>
+        <field name="time_end">10.0</field>
+        <field name="room">R-201</field>
+        <field name="quota">40</field>
+    </record>
+    <record id="cl202" model="siakad.class">
+        <field name="course_id" ref="crs_if202"/>
+        <field name="period_id" ref="per3"/>
+        <field name="lecturer_id" ref="lec2"/>
+        <field name="section">A</field>
+        <field name="day">5</field>
+        <field name="time_start">8.0</field>
+        <field name="time_end">10.0</field>
+        <field name="room">R-202</field>
+        <field name="quota">40</field>
+    </record>
+    <record id="cl203" model="siakad.class">
+        <field name="course_id" ref="crs_if203"/>
+        <field name="period_id" ref="per3"/>
+        <field name="lecturer_id" ref="lec3"/>
+        <field name="section">A</field>
+        <field name="day">4</field>
+        <field name="time_start">9.0</field>
+        <field name="time_end">11.0</field>
+        <field name="room">R-203</field>
+        <field name="quota">40</field>
+    </record>
+    <record id="cl101b" model="siakad.class">
+        <field name="course_id" ref="crs_if101"/>
+        <field name="period_id" ref="per3"/>
+        <field name="lecturer_id" ref="lec1"/>
+        <field name="section">B</field>
+        <field name="day">1</field>
+        <field name="time_start">8.0</field>
+        <field name="time_end">10.0</field>
+        <field name="room">R-101</field>
+        <field name="quota">40</field>
+    </record>
+    <record id="krs_per1_1" model="siakad.krs">
+        <field name="student_id" ref="stu1"/>
+        <field name="period_id" ref="per1"/>
+        <field name="state">approved</field>
+        <field name="approver_id" ref="user_dosen1"/>
+    </record>
+    <record id="line_per1_1_cl101" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_1"/>
+        <field name="class_id" ref="cl101"/>
+        <field name="score_tugas">65</field>
+        <field name="score_uts">60</field>
+        <field name="score_uas">63</field>
+    </record>
+    <record id="line_per1_1_cl102" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_1"/>
+        <field name="class_id" ref="cl102"/>
+        <field name="score_tugas">76</field>
+        <field name="score_uts">71</field>
+        <field name="score_uas">74</field>
+    </record>
+    <record id="line_per1_1_cl103" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_1"/>
+        <field name="class_id" ref="cl103"/>
+        <field name="score_tugas">87</field>
+        <field name="score_uts">82</field>
+        <field name="score_uas">85</field>
+    </record>
+    <record id="krs_per1_2" model="siakad.krs">
+        <field name="student_id" ref="stu2"/>
+        <field name="period_id" ref="per1"/>
+        <field name="state">approved</field>
+        <field name="approver_id" ref="user_dosen1"/>
+    </record>
+    <record id="line_per1_2_cl101" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_2"/>
+        <field name="class_id" ref="cl101"/>
+        <field name="score_tugas">72</field>
+        <field name="score_uts">67</field>
+        <field name="score_uas">70</field>
+    </record>
+    <record id="line_per1_2_cl102" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_2"/>
+        <field name="class_id" ref="cl102"/>
+        <field name="score_tugas">83</field>
+        <field name="score_uts">78</field>
+        <field name="score_uas">81</field>
+    </record>
+    <record id="line_per1_2_cl103" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_2"/>
+        <field name="class_id" ref="cl103"/>
+        <field name="score_tugas">94</field>
+        <field name="score_uts">89</field>
+        <field name="score_uas">92</field>
+    </record>
+    <record id="krs_per1_3" model="siakad.krs">
+        <field name="student_id" ref="stu3"/>
+        <field name="period_id" ref="per1"/>
+        <field name="state">approved</field>
+        <field name="approver_id" ref="user_dosen1"/>
+    </record>
+    <record id="line_per1_3_cl101" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_3"/>
+        <field name="class_id" ref="cl101"/>
+        <field name="score_tugas">79</field>
+        <field name="score_uts">74</field>
+        <field name="score_uas">77</field>
+    </record>
+    <record id="line_per1_3_cl102" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_3"/>
+        <field name="class_id" ref="cl102"/>
+        <field name="score_tugas">90</field>
+        <field name="score_uts">85</field>
+        <field name="score_uas">88</field>
+    </record>
+    <record id="line_per1_3_cl103" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_3"/>
+        <field name="class_id" ref="cl103"/>
+        <field name="score_tugas">61</field>
+        <field name="score_uts">56</field>
+        <field name="score_uas">59</field>
+    </record>
+    <record id="krs_per1_4" model="siakad.krs">
+        <field name="student_id" ref="stu4"/>
+        <field name="period_id" ref="per1"/>
+        <field name="state">approved</field>
+        <field name="approver_id" ref="user_dosen2"/>
+    </record>
+    <record id="line_per1_4_cl101" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_4"/>
+        <field name="class_id" ref="cl101"/>
+        <field name="score_tugas">86</field>
+        <field name="score_uts">81</field>
+        <field name="score_uas">84</field>
+    </record>
+    <record id="line_per1_4_cl102" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_4"/>
+        <field name="class_id" ref="cl102"/>
+        <field name="score_tugas">97</field>
+        <field name="score_uts">92</field>
+        <field name="score_uas">95</field>
+    </record>
+    <record id="line_per1_4_cl103" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_4"/>
+        <field name="class_id" ref="cl103"/>
+        <field name="score_tugas">68</field>
+        <field name="score_uts">63</field>
+        <field name="score_uas">66</field>
+    </record>
+    <record id="krs_per1_5" model="siakad.krs">
+        <field name="student_id" ref="stu5"/>
+        <field name="period_id" ref="per1"/>
+        <field name="state">approved</field>
+        <field name="approver_id" ref="user_dosen2"/>
+    </record>
+    <record id="line_per1_5_cl101" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_5"/>
+        <field name="class_id" ref="cl101"/>
+        <field name="score_tugas">45</field>
+        <field name="score_uts">40</field>
+        <field name="score_uas">45</field>
+    </record>
+    <record id="line_per1_5_cl102" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_5"/>
+        <field name="class_id" ref="cl102"/>
+        <field name="score_tugas">64</field>
+        <field name="score_uts">59</field>
+        <field name="score_uas">62</field>
+    </record>
+    <record id="line_per1_5_cl103" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_5"/>
+        <field name="class_id" ref="cl103"/>
+        <field name="score_tugas">75</field>
+        <field name="score_uts">70</field>
+        <field name="score_uas">73</field>
+    </record>
+    <record id="krs_per1_6" model="siakad.krs">
+        <field name="student_id" ref="stu6"/>
+        <field name="period_id" ref="per1"/>
+        <field name="state">approved</field>
+        <field name="approver_id" ref="user_dosen2"/>
+    </record>
+    <record id="line_per1_6_cl101" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_6"/>
+        <field name="class_id" ref="cl101"/>
+        <field name="score_tugas">20</field>
+        <field name="score_uts">15</field>
+        <field name="score_uas">25</field>
+    </record>
+    <record id="line_per1_6_cl102" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_6"/>
+        <field name="class_id" ref="cl102"/>
+        <field name="score_tugas">71</field>
+        <field name="score_uts">66</field>
+        <field name="score_uas">69</field>
+    </record>
+    <record id="line_per1_6_cl103" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per1_6"/>
+        <field name="class_id" ref="cl103"/>
+        <field name="score_tugas">82</field>
+        <field name="score_uts">77</field>
+        <field name="score_uas">80</field>
+    </record>
+    <record id="krs_per2_1" model="siakad.krs">
+        <field name="student_id" ref="stu1"/>
+        <field name="period_id" ref="per2"/>
+        <field name="state">approved</field>
+        <field name="approver_id" ref="user_dosen1"/>
+    </record>
+    <record id="line_per2_1_cl104" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_1"/>
+        <field name="class_id" ref="cl104"/>
+        <field name="score_tugas">65</field>
+        <field name="score_uts">60</field>
+        <field name="score_uas">63</field>
+    </record>
+    <record id="line_per2_1_cl105" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_1"/>
+        <field name="class_id" ref="cl105"/>
+        <field name="score_tugas">76</field>
+        <field name="score_uts">71</field>
+        <field name="score_uas">74</field>
+    </record>
+    <record id="line_per2_1_cl106" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_1"/>
+        <field name="class_id" ref="cl106"/>
+        <field name="score_tugas">87</field>
+        <field name="score_uts">82</field>
+        <field name="score_uas">85</field>
+    </record>
+    <record id="krs_per2_2" model="siakad.krs">
+        <field name="student_id" ref="stu2"/>
+        <field name="period_id" ref="per2"/>
+        <field name="state">approved</field>
+        <field name="approver_id" ref="user_dosen1"/>
+    </record>
+    <record id="line_per2_2_cl104" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_2"/>
+        <field name="class_id" ref="cl104"/>
+        <field name="score_tugas">72</field>
+        <field name="score_uts">67</field>
+        <field name="score_uas">70</field>
+    </record>
+    <record id="line_per2_2_cl105" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_2"/>
+        <field name="class_id" ref="cl105"/>
+        <field name="score_tugas">83</field>
+        <field name="score_uts">78</field>
+        <field name="score_uas">81</field>
+    </record>
+    <record id="line_per2_2_cl106" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_2"/>
+        <field name="class_id" ref="cl106"/>
+        <field name="score_tugas">94</field>
+        <field name="score_uts">89</field>
+        <field name="score_uas">92</field>
+    </record>
+    <record id="krs_per2_3" model="siakad.krs">
+        <field name="student_id" ref="stu3"/>
+        <field name="period_id" ref="per2"/>
+        <field name="state">approved</field>
+        <field name="approver_id" ref="user_dosen1"/>
+    </record>
+    <record id="line_per2_3_cl104" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_3"/>
+        <field name="class_id" ref="cl104"/>
+        <field name="score_tugas">79</field>
+        <field name="score_uts">74</field>
+        <field name="score_uas">77</field>
+    </record>
+    <record id="line_per2_3_cl105" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_3"/>
+        <field name="class_id" ref="cl105"/>
+        <field name="score_tugas">90</field>
+        <field name="score_uts">85</field>
+        <field name="score_uas">88</field>
+    </record>
+    <record id="line_per2_3_cl106" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_3"/>
+        <field name="class_id" ref="cl106"/>
+        <field name="score_tugas">61</field>
+        <field name="score_uts">56</field>
+        <field name="score_uas">59</field>
+    </record>
+    <record id="krs_per2_4" model="siakad.krs">
+        <field name="student_id" ref="stu4"/>
+        <field name="period_id" ref="per2"/>
+        <field name="state">approved</field>
+        <field name="approver_id" ref="user_dosen2"/>
+    </record>
+    <record id="line_per2_4_cl104" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_4"/>
+        <field name="class_id" ref="cl104"/>
+        <field name="score_tugas">86</field>
+        <field name="score_uts">81</field>
+        <field name="score_uas">84</field>
+    </record>
+    <record id="line_per2_4_cl105" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_4"/>
+        <field name="class_id" ref="cl105"/>
+        <field name="score_tugas">97</field>
+        <field name="score_uts">92</field>
+        <field name="score_uas">95</field>
+    </record>
+    <record id="line_per2_4_cl106" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_4"/>
+        <field name="class_id" ref="cl106"/>
+        <field name="score_tugas">68</field>
+        <field name="score_uts">63</field>
+        <field name="score_uas">66</field>
+    </record>
+    <record id="krs_per2_5" model="siakad.krs">
+        <field name="student_id" ref="stu5"/>
+        <field name="period_id" ref="per2"/>
+        <field name="state">approved</field>
+        <field name="approver_id" ref="user_dosen2"/>
+    </record>
+    <record id="line_per2_5_cl104" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_5"/>
+        <field name="class_id" ref="cl104"/>
+        <field name="score_tugas">93</field>
+        <field name="score_uts">88</field>
+        <field name="score_uas">91</field>
+    </record>
+    <record id="line_per2_5_cl105" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_5"/>
+        <field name="class_id" ref="cl105"/>
+        <field name="score_tugas">64</field>
+        <field name="score_uts">59</field>
+        <field name="score_uas">62</field>
+    </record>
+    <record id="line_per2_5_cl106" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_5"/>
+        <field name="class_id" ref="cl106"/>
+        <field name="score_tugas">75</field>
+        <field name="score_uts">70</field>
+        <field name="score_uas">73</field>
+    </record>
+    <record id="krs_per2_6" model="siakad.krs">
+        <field name="student_id" ref="stu6"/>
+        <field name="period_id" ref="per2"/>
+        <field name="state">approved</field>
+        <field name="approver_id" ref="user_dosen2"/>
+    </record>
+    <record id="line_per2_6_cl106" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per2_6"/>
+        <field name="class_id" ref="cl106"/>
+        <field name="score_tugas">60</field>
+        <field name="score_uts">55</field>
+        <field name="score_uas">58</field>
+    </record>
+    <record id="mt_cl101_1" model="siakad.meeting">
+        <field name="class_id" ref="cl101"/>
+        <field name="number">1</field>
+        <field name="date">2025-09-07</field>
+        <field name="topic">Materi 1</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl101_1_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_1"/>
+        <field name="line_id" ref="line_per1_1_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl101_1_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_1"/>
+        <field name="line_id" ref="line_per1_2_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl101_1_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_1"/>
+        <field name="line_id" ref="line_per1_3_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl101_1_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_1"/>
+        <field name="line_id" ref="line_per1_4_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl101_1_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_1"/>
+        <field name="line_id" ref="line_per1_5_cl101"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="att_cl101_1_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_1"/>
+        <field name="line_id" ref="line_per1_6_cl101"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="mt_cl101_2" model="siakad.meeting">
+        <field name="class_id" ref="cl101"/>
+        <field name="number">2</field>
+        <field name="date">2025-09-14</field>
+        <field name="topic">Materi 2</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl101_2_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_2"/>
+        <field name="line_id" ref="line_per1_1_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl101_2_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_2"/>
+        <field name="line_id" ref="line_per1_2_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl101_2_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_2"/>
+        <field name="line_id" ref="line_per1_3_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl101_2_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_2"/>
+        <field name="line_id" ref="line_per1_4_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl101_2_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_2"/>
+        <field name="line_id" ref="line_per1_5_cl101"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="att_cl101_2_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_2"/>
+        <field name="line_id" ref="line_per1_6_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="mt_cl101_3" model="siakad.meeting">
+        <field name="class_id" ref="cl101"/>
+        <field name="number">3</field>
+        <field name="date">2025-09-21</field>
+        <field name="topic">Materi 3</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl101_3_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_3"/>
+        <field name="line_id" ref="line_per1_1_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl101_3_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_3"/>
+        <field name="line_id" ref="line_per1_2_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl101_3_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_3"/>
+        <field name="line_id" ref="line_per1_3_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl101_3_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_3"/>
+        <field name="line_id" ref="line_per1_4_cl101"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="att_cl101_3_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_3"/>
+        <field name="line_id" ref="line_per1_5_cl101"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="att_cl101_3_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_3"/>
+        <field name="line_id" ref="line_per1_6_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="mt_cl101_4" model="siakad.meeting">
+        <field name="class_id" ref="cl101"/>
+        <field name="number">4</field>
+        <field name="date">2025-09-28</field>
+        <field name="topic">Materi 4</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl101_4_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_4"/>
+        <field name="line_id" ref="line_per1_1_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl101_4_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_4"/>
+        <field name="line_id" ref="line_per1_2_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl101_4_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_4"/>
+        <field name="line_id" ref="line_per1_3_cl101"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="att_cl101_4_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_4"/>
+        <field name="line_id" ref="line_per1_4_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl101_4_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_4"/>
+        <field name="line_id" ref="line_per1_5_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl101_4_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl101_4"/>
+        <field name="line_id" ref="line_per1_6_cl101"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="mt_cl102_1" model="siakad.meeting">
+        <field name="class_id" ref="cl102"/>
+        <field name="number">1</field>
+        <field name="date">2025-09-07</field>
+        <field name="topic">Materi 1</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl102_1_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_1"/>
+        <field name="line_id" ref="line_per1_1_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl102_1_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_1"/>
+        <field name="line_id" ref="line_per1_2_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl102_1_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_1"/>
+        <field name="line_id" ref="line_per1_3_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl102_1_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_1"/>
+        <field name="line_id" ref="line_per1_4_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl102_1_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_1"/>
+        <field name="line_id" ref="line_per1_5_cl102"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="att_cl102_1_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_1"/>
+        <field name="line_id" ref="line_per1_6_cl102"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="mt_cl102_2" model="siakad.meeting">
+        <field name="class_id" ref="cl102"/>
+        <field name="number">2</field>
+        <field name="date">2025-09-14</field>
+        <field name="topic">Materi 2</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl102_2_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_2"/>
+        <field name="line_id" ref="line_per1_1_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl102_2_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_2"/>
+        <field name="line_id" ref="line_per1_2_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl102_2_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_2"/>
+        <field name="line_id" ref="line_per1_3_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl102_2_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_2"/>
+        <field name="line_id" ref="line_per1_4_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl102_2_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_2"/>
+        <field name="line_id" ref="line_per1_5_cl102"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="att_cl102_2_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_2"/>
+        <field name="line_id" ref="line_per1_6_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="mt_cl102_3" model="siakad.meeting">
+        <field name="class_id" ref="cl102"/>
+        <field name="number">3</field>
+        <field name="date">2025-09-21</field>
+        <field name="topic">Materi 3</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl102_3_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_3"/>
+        <field name="line_id" ref="line_per1_1_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl102_3_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_3"/>
+        <field name="line_id" ref="line_per1_2_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl102_3_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_3"/>
+        <field name="line_id" ref="line_per1_3_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl102_3_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_3"/>
+        <field name="line_id" ref="line_per1_4_cl102"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="att_cl102_3_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_3"/>
+        <field name="line_id" ref="line_per1_5_cl102"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="att_cl102_3_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_3"/>
+        <field name="line_id" ref="line_per1_6_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="mt_cl102_4" model="siakad.meeting">
+        <field name="class_id" ref="cl102"/>
+        <field name="number">4</field>
+        <field name="date">2025-09-28</field>
+        <field name="topic">Materi 4</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl102_4_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_4"/>
+        <field name="line_id" ref="line_per1_1_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl102_4_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_4"/>
+        <field name="line_id" ref="line_per1_2_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl102_4_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_4"/>
+        <field name="line_id" ref="line_per1_3_cl102"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="att_cl102_4_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_4"/>
+        <field name="line_id" ref="line_per1_4_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl102_4_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_4"/>
+        <field name="line_id" ref="line_per1_5_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl102_4_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl102_4"/>
+        <field name="line_id" ref="line_per1_6_cl102"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="mt_cl103_1" model="siakad.meeting">
+        <field name="class_id" ref="cl103"/>
+        <field name="number">1</field>
+        <field name="date">2025-09-07</field>
+        <field name="topic">Materi 1</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl103_1_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_1"/>
+        <field name="line_id" ref="line_per1_1_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl103_1_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_1"/>
+        <field name="line_id" ref="line_per1_2_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl103_1_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_1"/>
+        <field name="line_id" ref="line_per1_3_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl103_1_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_1"/>
+        <field name="line_id" ref="line_per1_4_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl103_1_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_1"/>
+        <field name="line_id" ref="line_per1_5_cl103"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="att_cl103_1_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_1"/>
+        <field name="line_id" ref="line_per1_6_cl103"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="mt_cl103_2" model="siakad.meeting">
+        <field name="class_id" ref="cl103"/>
+        <field name="number">2</field>
+        <field name="date">2025-09-14</field>
+        <field name="topic">Materi 2</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl103_2_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_2"/>
+        <field name="line_id" ref="line_per1_1_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl103_2_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_2"/>
+        <field name="line_id" ref="line_per1_2_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl103_2_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_2"/>
+        <field name="line_id" ref="line_per1_3_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl103_2_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_2"/>
+        <field name="line_id" ref="line_per1_4_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl103_2_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_2"/>
+        <field name="line_id" ref="line_per1_5_cl103"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="att_cl103_2_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_2"/>
+        <field name="line_id" ref="line_per1_6_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="mt_cl103_3" model="siakad.meeting">
+        <field name="class_id" ref="cl103"/>
+        <field name="number">3</field>
+        <field name="date">2025-09-21</field>
+        <field name="topic">Materi 3</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl103_3_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_3"/>
+        <field name="line_id" ref="line_per1_1_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl103_3_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_3"/>
+        <field name="line_id" ref="line_per1_2_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl103_3_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_3"/>
+        <field name="line_id" ref="line_per1_3_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl103_3_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_3"/>
+        <field name="line_id" ref="line_per1_4_cl103"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="att_cl103_3_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_3"/>
+        <field name="line_id" ref="line_per1_5_cl103"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="att_cl103_3_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_3"/>
+        <field name="line_id" ref="line_per1_6_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="mt_cl103_4" model="siakad.meeting">
+        <field name="class_id" ref="cl103"/>
+        <field name="number">4</field>
+        <field name="date">2025-09-28</field>
+        <field name="topic">Materi 4</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl103_4_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_4"/>
+        <field name="line_id" ref="line_per1_1_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl103_4_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_4"/>
+        <field name="line_id" ref="line_per1_2_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl103_4_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_4"/>
+        <field name="line_id" ref="line_per1_3_cl103"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="att_cl103_4_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_4"/>
+        <field name="line_id" ref="line_per1_4_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl103_4_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_4"/>
+        <field name="line_id" ref="line_per1_5_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl103_4_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl103_4"/>
+        <field name="line_id" ref="line_per1_6_cl103"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="mt_cl104_1" model="siakad.meeting">
+        <field name="class_id" ref="cl104"/>
+        <field name="number">1</field>
+        <field name="date">2026-03-07</field>
+        <field name="topic">Materi 1</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl104_1_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_1"/>
+        <field name="line_id" ref="line_per2_1_cl104"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl104_1_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_1"/>
+        <field name="line_id" ref="line_per2_2_cl104"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl104_1_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_1"/>
+        <field name="line_id" ref="line_per2_3_cl104"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl104_1_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_1"/>
+        <field name="line_id" ref="line_per2_4_cl104"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl104_1_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_1"/>
+        <field name="line_id" ref="line_per2_5_cl104"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="mt_cl104_2" model="siakad.meeting">
+        <field name="class_id" ref="cl104"/>
+        <field name="number">2</field>
+        <field name="date">2026-03-14</field>
+        <field name="topic">Materi 2</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl104_2_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_2"/>
+        <field name="line_id" ref="line_per2_1_cl104"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl104_2_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_2"/>
+        <field name="line_id" ref="line_per2_2_cl104"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl104_2_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_2"/>
+        <field name="line_id" ref="line_per2_3_cl104"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl104_2_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_2"/>
+        <field name="line_id" ref="line_per2_4_cl104"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl104_2_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_2"/>
+        <field name="line_id" ref="line_per2_5_cl104"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="mt_cl104_3" model="siakad.meeting">
+        <field name="class_id" ref="cl104"/>
+        <field name="number">3</field>
+        <field name="date">2026-03-21</field>
+        <field name="topic">Materi 3</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl104_3_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_3"/>
+        <field name="line_id" ref="line_per2_1_cl104"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl104_3_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_3"/>
+        <field name="line_id" ref="line_per2_2_cl104"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl104_3_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_3"/>
+        <field name="line_id" ref="line_per2_3_cl104"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl104_3_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_3"/>
+        <field name="line_id" ref="line_per2_4_cl104"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="att_cl104_3_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_3"/>
+        <field name="line_id" ref="line_per2_5_cl104"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="mt_cl104_4" model="siakad.meeting">
+        <field name="class_id" ref="cl104"/>
+        <field name="number">4</field>
+        <field name="date">2026-03-28</field>
+        <field name="topic">Materi 4</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl104_4_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_4"/>
+        <field name="line_id" ref="line_per2_1_cl104"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl104_4_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_4"/>
+        <field name="line_id" ref="line_per2_2_cl104"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl104_4_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_4"/>
+        <field name="line_id" ref="line_per2_3_cl104"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="att_cl104_4_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_4"/>
+        <field name="line_id" ref="line_per2_4_cl104"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl104_4_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl104_4"/>
+        <field name="line_id" ref="line_per2_5_cl104"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="mt_cl105_1" model="siakad.meeting">
+        <field name="class_id" ref="cl105"/>
+        <field name="number">1</field>
+        <field name="date">2026-03-07</field>
+        <field name="topic">Materi 1</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl105_1_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_1"/>
+        <field name="line_id" ref="line_per2_1_cl105"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl105_1_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_1"/>
+        <field name="line_id" ref="line_per2_2_cl105"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl105_1_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_1"/>
+        <field name="line_id" ref="line_per2_3_cl105"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl105_1_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_1"/>
+        <field name="line_id" ref="line_per2_4_cl105"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl105_1_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_1"/>
+        <field name="line_id" ref="line_per2_5_cl105"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="mt_cl105_2" model="siakad.meeting">
+        <field name="class_id" ref="cl105"/>
+        <field name="number">2</field>
+        <field name="date">2026-03-14</field>
+        <field name="topic">Materi 2</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl105_2_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_2"/>
+        <field name="line_id" ref="line_per2_1_cl105"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl105_2_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_2"/>
+        <field name="line_id" ref="line_per2_2_cl105"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl105_2_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_2"/>
+        <field name="line_id" ref="line_per2_3_cl105"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl105_2_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_2"/>
+        <field name="line_id" ref="line_per2_4_cl105"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl105_2_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_2"/>
+        <field name="line_id" ref="line_per2_5_cl105"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="mt_cl105_3" model="siakad.meeting">
+        <field name="class_id" ref="cl105"/>
+        <field name="number">3</field>
+        <field name="date">2026-03-21</field>
+        <field name="topic">Materi 3</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl105_3_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_3"/>
+        <field name="line_id" ref="line_per2_1_cl105"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl105_3_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_3"/>
+        <field name="line_id" ref="line_per2_2_cl105"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl105_3_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_3"/>
+        <field name="line_id" ref="line_per2_3_cl105"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl105_3_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_3"/>
+        <field name="line_id" ref="line_per2_4_cl105"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="att_cl105_3_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_3"/>
+        <field name="line_id" ref="line_per2_5_cl105"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="mt_cl105_4" model="siakad.meeting">
+        <field name="class_id" ref="cl105"/>
+        <field name="number">4</field>
+        <field name="date">2026-03-28</field>
+        <field name="topic">Materi 4</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl105_4_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_4"/>
+        <field name="line_id" ref="line_per2_1_cl105"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl105_4_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_4"/>
+        <field name="line_id" ref="line_per2_2_cl105"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl105_4_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_4"/>
+        <field name="line_id" ref="line_per2_3_cl105"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="att_cl105_4_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_4"/>
+        <field name="line_id" ref="line_per2_4_cl105"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl105_4_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl105_4"/>
+        <field name="line_id" ref="line_per2_5_cl105"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="mt_cl106_1" model="siakad.meeting">
+        <field name="class_id" ref="cl106"/>
+        <field name="number">1</field>
+        <field name="date">2026-03-07</field>
+        <field name="topic">Materi 1</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl106_1_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_1"/>
+        <field name="line_id" ref="line_per2_1_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl106_1_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_1"/>
+        <field name="line_id" ref="line_per2_2_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl106_1_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_1"/>
+        <field name="line_id" ref="line_per2_3_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl106_1_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_1"/>
+        <field name="line_id" ref="line_per2_4_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl106_1_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_1"/>
+        <field name="line_id" ref="line_per2_5_cl106"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="att_cl106_1_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_1"/>
+        <field name="line_id" ref="line_per2_6_cl106"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="mt_cl106_2" model="siakad.meeting">
+        <field name="class_id" ref="cl106"/>
+        <field name="number">2</field>
+        <field name="date">2026-03-14</field>
+        <field name="topic">Materi 2</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl106_2_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_2"/>
+        <field name="line_id" ref="line_per2_1_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl106_2_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_2"/>
+        <field name="line_id" ref="line_per2_2_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl106_2_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_2"/>
+        <field name="line_id" ref="line_per2_3_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl106_2_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_2"/>
+        <field name="line_id" ref="line_per2_4_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl106_2_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_2"/>
+        <field name="line_id" ref="line_per2_5_cl106"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="att_cl106_2_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_2"/>
+        <field name="line_id" ref="line_per2_6_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="mt_cl106_3" model="siakad.meeting">
+        <field name="class_id" ref="cl106"/>
+        <field name="number">3</field>
+        <field name="date">2026-03-21</field>
+        <field name="topic">Materi 3</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl106_3_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_3"/>
+        <field name="line_id" ref="line_per2_1_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl106_3_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_3"/>
+        <field name="line_id" ref="line_per2_2_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl106_3_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_3"/>
+        <field name="line_id" ref="line_per2_3_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl106_3_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_3"/>
+        <field name="line_id" ref="line_per2_4_cl106"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="att_cl106_3_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_3"/>
+        <field name="line_id" ref="line_per2_5_cl106"/>
+        <field name="status">alpa</field>
+    </record>
+    <record id="att_cl106_3_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_3"/>
+        <field name="line_id" ref="line_per2_6_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="mt_cl106_4" model="siakad.meeting">
+        <field name="class_id" ref="cl106"/>
+        <field name="number">4</field>
+        <field name="date">2026-03-28</field>
+        <field name="topic">Materi 4</field>
+        <field name="state">done</field>
+    </record>
+    <record id="att_cl106_4_1" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_4"/>
+        <field name="line_id" ref="line_per2_1_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl106_4_2" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_4"/>
+        <field name="line_id" ref="line_per2_2_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl106_4_3" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_4"/>
+        <field name="line_id" ref="line_per2_3_cl106"/>
+        <field name="status">izin</field>
+    </record>
+    <record id="att_cl106_4_4" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_4"/>
+        <field name="line_id" ref="line_per2_4_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl106_4_5" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_4"/>
+        <field name="line_id" ref="line_per2_5_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="att_cl106_4_6" model="siakad.attendance">
+        <field name="meeting_id" ref="mt_cl106_4"/>
+        <field name="line_id" ref="line_per2_6_cl106"/>
+        <field name="status">hadir</field>
+    </record>
+    <record id="krs_per3_1" model="siakad.krs">
+        <field name="student_id" ref="stu1"/>
+        <field name="period_id" ref="per3"/>
+        <field name="state">draft</field>
+    </record>
+    <record id="line_per3_1_a" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per3_1"/>
+        <field name="class_id" ref="cl201"/>
+    </record>
+    <record id="line_per3_1_b" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per3_1"/>
+        <field name="class_id" ref="cl202"/>
+    </record>
+    <record id="krs_per3_2" model="siakad.krs">
+        <field name="student_id" ref="stu2"/>
+        <field name="period_id" ref="per3"/>
+        <field name="state">submitted</field>
+    </record>
+    <record id="line_per3_2_a" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per3_2"/>
+        <field name="class_id" ref="cl201"/>
+    </record>
+    <record id="line_per3_2_b" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per3_2"/>
+        <field name="class_id" ref="cl202"/>
+    </record>
+    <record id="krs_per3_6" model="siakad.krs">
+        <field name="student_id" ref="stu6"/>
+        <field name="period_id" ref="per3"/>
+        <field name="state">draft</field>
+    </record>
+    <record id="line_per3_6_a" model="siakad.krs.line">
+        <field name="krs_id" ref="krs_per3_6"/>
+        <field name="class_id" ref="cl101b"/>
+    </record>
+</odoo>

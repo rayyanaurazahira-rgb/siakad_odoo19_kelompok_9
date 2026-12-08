@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_krs" model="ir.sequence">
+        <field name="name">Nomor KRS</field>
+        <field name="code">siakad.krs</field>
+        <field name="prefix">KRS/%(year)s/</field>
+        <field name="padding">5</field>
+    </record>
+
+    <!-- Batas minimal kehadiran (persen) -->
+    <record id="param_min_presence" model="ir.config_parameter">
+        <field name="key">siakad.min_presence</field>
+        <field name="value">75</field>
+    </record>
+
+    <!-- Skala nilai -->
+    <record id="scale_a" model="siakad.grade.scale"><field name="letter">A</field><field name="min_score">85</field><field name="point">4.0</field></record>
+    <record id="scale_ab" model="siakad.grade.scale"><field name="letter">AB</field><field name="min_score">80</field><field name="point">3.5</field></record>
+    <record id="scale_b" model="siakad.grade.scale"><field name="letter">B</field><field name="min_score">70</field><field name="point">3.0</field></record>
+    <record id="scale_bc" model="siakad.grade.scale"><field name="letter">BC</field><field name="min_score">65</field><field name="point">2.5</field></record>
+    <record id="scale_c" model="siakad.grade.scale"><field name="letter">C</field><field name="min_score">55</field><field name="point">2.0</field></record>
+    <record id="scale_d" model="siakad.grade.scale"><field name="letter">D</field><field name="min_score">40</field><field name="point">1.0</field></record>
+    <record id="scale_e" model="siakad.grade.scale"><field name="letter">E</field><field name="min_score">0</field><field name="point">0.0</field></record>
+</odoo>

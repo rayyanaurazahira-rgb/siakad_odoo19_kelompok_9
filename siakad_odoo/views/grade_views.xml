@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Input nilai (dosen/admin) -->
+    <record id="view_krs_line_grade_list" model="ir.ui.view">
+        <field name="name">siakad.krs.line.grade.list</field>
+        <field name="model">siakad.krs.line</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" delete="0">
+                <field name="class_id" readonly="1"/>
+                <field name="student_id" readonly="1"/>
+                <field name="presence_pct" readonly="1"/>
+                <field name="presence_ok" column_invisible="True"/>
+                <field name="score_tugas" readonly="period_state not in ('berjalan','nilai')"/>
+                <field name="score_uts" readonly="period_state not in ('berjalan','nilai')"/>
+                <field name="score_uas" readonly="period_state not in ('berjalan','nilai')"/>
+                <field name="final_score" readonly="1"/>
+                <field name="letter" readonly="1"/>
+                <field name="period_state" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_krs_line_search" model="ir.ui.view">
+        <field name="name">siakad.krs.line.search</field>
+        <field name="model">siakad.krs.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/><field name="class_id"/><field name="course_id"/>
+                <filter name="ungraded" string="Belum Dinilai" domain="[('graded', '=', False)]"/>
+                <filter name="low_presence" string="Kehadiran Kurang" domain="[('presence_ok', '=', False)]"/>
+                <separator/>
+                <filter name="by_class" string="Kelas" context="{'group_by': 'class_id'}"/>
+                    <filter name="by_period" string="Periode" context="{'group_by': 'period_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_krs_line_form" model="ir.ui.view">
+        <field name="name">siakad.krs.line.form</field>
+        <field name="model">siakad.krs.line</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="student_id"/><field name="class_id"/><field name="krs_state"/>
+                            <field name="period_state" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="score_tugas" readonly="period_state not in ('berjalan','nilai')"/>
+                            <field name="score_uts" readonly="period_state not in ('berjalan','nilai')"/>
+                            <field name="score_uas" readonly="period_state not in ('berjalan','nilai')"/>
+                            <field name="final_score"/><field name="letter"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Presensi">
+                            <group>
+                                <field name="meeting_total"/><field name="present_count"/>
+                                <field name="presence_pct"/><field name="presence_ok"/>
+                            </group>
+                            <field name="attendance_ids" readonly="1">
+                                <list><field name="meeting_id"/><field name="status"/><field name="note"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Nilai saya (mahasiswa, hanya baca) -->
+    <record id="view_krs_line_my_list" model="ir.ui.view">
+        <field name="name">siakad.krs.line.my.list</field>
+        <field name="model">siakad.krs.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="period_id"/><field name="course_id"/><field name="sks"/>
+                <field name="presence_pct"/>
+                <field name="score_tugas"/><field name="score_uts"/><field name="score_uas"/>
+                <field name="final_score"/><field name="letter"/><field name="point"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_grade_input" model="ir.actions.act_window">
+        <field name="name">Input Nilai</field>
+        <field name="res_model">siakad.krs.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_krs_line_grade_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_krs_line_form')})]"/>
+        <field name="domain">[('krs_state', '=', 'approved'), ('period_state', 'in', ('berjalan', 'nilai', 'tutup'))]</field>
+        <field name="context">{'search_default_by_class': 1}</field>
+    </record>
+    <record id="action_my_grades" model="ir.actions.act_window">
+        <field name="name">Nilai Saya</field>
+        <field name="res_model">siakad.krs.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_krs_line_my_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_krs_line_form')})]"/>
+        <field name="domain">[('krs_state', '=', 'approved'), ('period_state', '=', 'tutup')]</field>
+    </record>
+</odoo>

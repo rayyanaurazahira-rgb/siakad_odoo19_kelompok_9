@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_khs" model="ir.actions.report">
+        <field name="name">Kartu Hasil Studi (KHS)</field>
+        <field name="model">siakad.krs</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">siakad_odoo.report_khs_document</field>
+        <field name="report_file">siakad_odoo.report_khs_document</field>
+        <field name="print_report_name">'KHS-%s-%s' % (object.student_id.nim, object.period_id.code)</field>
+        <field name="binding_model_id" ref="model_siakad_krs"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_transcript" model="ir.actions.report">
+        <field name="name">Transkrip Nilai</field>
+        <field name="model">siakad.student</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">siakad_odoo.report_transcript_document</field>
+        <field name="report_file">siakad_odoo.report_transcript_document</field>
+        <field name="print_report_name">'Transkrip-%s' % object.nim</field>
+        <field name="binding_model_id" ref="model_siakad_student"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_khs_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3 class="text-center">KARTU HASIL STUDI (KHS)</h3>
+                        <table class="table table-sm table-borderless" style="width:100%">
+                            <tr><td style="width:18%">Nama</td><td>: <span t-field="o.student_id.name"/></td>
+                                <td style="width:18%">Periode</td><td>: <span t-field="o.period_id.name"/></td></tr>
+                            <tr><td>NIM</td><td>: <span t-field="o.student_id.nim"/></td>
+                                <td>Dosen Wali</td><td>: <span t-field="o.student_id.lecturer_id.name"/></td></tr>
+                        </table>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>No</th><th>Kode</th><th>Mata Kuliah</th><th class="text-end">SKS</th>
+                                    <th class="text-end">Nilai</th><th class="text-center">Huruf</th>
+                                    <th class="text-end">Bobot</th><th class="text-end">Mutu</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="i" t-value="0"/>
+                                <tr t-foreach="o.line_ids.sorted(lambda l: l.course_id.code)" t-as="l">
+                                    <t t-set="i" t-value="i + 1"/>
+                                    <td><t t-esc="i"/></td>
+                                    <td><span t-field="l.course_id.code"/></td>
+                                    <td><span t-field="l.course_id.name"/></td>
+                                    <td class="text-end"><span t-field="l.sks"/></td>
+                                    <td class="text-end"><span t-esc="'%.1f' % l.final_score"/></td>
+                                    <td class="text-center"><span t-esc="l.letter or '-'"/></td>
+                                    <td class="text-end"><span t-esc="'%.2f' % l.point"/></td>
+                                    <td class="text-end"><span t-esc="'%.2f' % (l.point * l.sks)"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>
+                            Total SKS: <strong><span t-field="o.total_sks"/></strong> &#160;&#160;
+                            IPS: <strong><span t-esc="'%.2f' % o.ips"/></strong> &#160;&#160;
+                            IPK: <strong><span t-esc="'%.2f' % o.student_id.ipk"/></strong>
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_transcript_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3 class="text-center">TRANSKRIP NILAI</h3>
+                        <table class="table table-sm table-borderless" style="width:100%">
+                            <tr><td style="width:18%">Nama</td><td>: <span t-field="o.name"/></td>
+                                <td style="width:18%">Angkatan</td><td>: <span t-field="o.angkatan"/></td></tr>
+                            <tr><td>NIM</td><td>: <span t-field="o.nim"/></td>
+                                <td>Dosen Wali</td><td>: <span t-field="o.lecturer_id.name"/></td></tr>
+                        </table>
+                        <t t-set="lines" t-value="o._closed_lines().sorted(lambda l: (l.period_id.date_start, l.course_id.code))"/>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr><th>Periode</th><th>Kode</th><th>Mata Kuliah</th><th class="text-end">SKS</th>
+                                    <th class="text-center">Huruf</th><th class="text-end">Bobot</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="lines" t-as="l">
+                                    <td><span t-field="l.period_id.code"/></td>
+                                    <td><span t-field="l.course_id.code"/></td>
+                                    <td><span t-field="l.course_id.name"/></td>
+                                    <td class="text-end"><span t-field="l.sks"/></td>
+                                    <td class="text-center"><span t-esc="l.letter or '-'"/></td>
+                                    <td class="text-end"><span t-esc="'%.2f' % l.point"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>
+                            SKS lulus: <strong><span t-field="o.total_sks_lulus"/></strong> &#160;&#160;
+                            IPK: <strong><span t-esc="'%.2f' % o.ipk"/></strong>
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

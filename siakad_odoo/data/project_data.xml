@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="project_siakad" model="project.project">
+        <field name="name">Pengembangan SIAKAD (Scrum)</field>
+        <field name="label_tasks">Tugas</field>
+    </record>
+    <record id="stage_backlog" model="project.task.type">
+        <field name="name">Backlog</field><field name="sequence">1</field><field name="fold" eval="False"/>
+        <field name="project_ids" eval="[(4, ref('project_siakad'))]"/>
+    </record>
+    <record id="stage_dikerjakan" model="project.task.type">
+        <field name="name">Dikerjakan</field><field name="sequence">2</field><field name="fold" eval="False"/>
+        <field name="project_ids" eval="[(4, ref('project_siakad'))]"/>
+    </record>
+    <record id="stage_diuji" model="project.task.type">
+        <field name="name">Diuji</field><field name="sequence">3</field><field name="fold" eval="False"/>
+        <field name="project_ids" eval="[(4, ref('project_siakad'))]"/>
+    </record>
+    <record id="stage_selesai" model="project.task.type">
+        <field name="name">Selesai</field><field name="sequence">4</field><field name="fold" eval="True"/>
+        <field name="project_ids" eval="[(4, ref('project_siakad'))]"/>
+    </record>
+    <record id="sprint_s1" model="siakad.sprint">
+        <field name="name">Sprint 1</field><field name="project_id" ref="project_siakad"/>
+        <field name="date_start">2026-11-23</field><field name="date_end">2026-12-04</field><field name="goal">Data induk dan hak akses siap dipakai</field>
+    </record>
+    <record id="sprint_s2" model="siakad.sprint">
+        <field name="name">Sprint 2</field><field name="project_id" ref="project_siakad"/>
+        <field name="date_start">2026-12-07</field><field name="date_end">2026-12-18</field><field name="goal">Alur KRS lengkap: pengisian, validasi, verifikasi</field>
+    </record>
+    <record id="sprint_s3" model="siakad.sprint">
+        <field name="name">Sprint 3</field><field name="project_id" ref="project_siakad"/>
+        <field name="date_start">2026-12-21</field><field name="date_end">2027-01-01</field><field name="goal">Presensi: jadwal, pencatatan, rekap</field>
+    </record>
+    <record id="sprint_s4" model="siakad.sprint">
+        <field name="name">Sprint 4</field><field name="project_id" ref="project_siakad"/>
+        <field name="date_start">2027-01-04</field><field name="date_end">2027-01-15</field><field name="goal">Penilaian dan laporan: nilai, penutupan periode, KHS</field>
+    </record>
+    <record id="req_r01" model="siakad.requirement">
+        <field name="code">R01</field><field name="process">umum</field><field name="name">Master data mata kuliah, kelas, dan dosen</field>
+        <field name="fitgap">config</field><field name="approach">Menu Akademik (model siakad.course, siakad.class, siakad.lecturer); setara Contacts/Employees/Products</field>
+    </record>
+    <record id="req_r02" model="siakad.requirement">
+        <field name="code">R02</field><field name="process">umum</field><field name="name">Akun dan hak akses per peran</field>
+        <field name="fitgap">fit</field><field name="approach">Users dan Access Rights (grup Mahasiswa, Dosen, Admin Akademik) + record rules</field>
+    </record>
+    <record id="req_r03" model="siakad.requirement">
+        <field name="code">R03</field><field name="process">krs</field><field name="name">Pengisian KRS oleh mahasiswa</field>
+        <field name="fitgap">config</field><field name="approach">Form KRS dengan pilihan kelas pada periode aktif (setara Sales/Events)</field>
+    </record>
+    <record id="req_r04" model="siakad.requirement">
+        <field name="code">R04</field><field name="process">krs</field><field name="name">Validasi batas SKS dan prasyarat</field>
+        <field name="fitgap">gap</field><field name="approach">Aturan akademik kustom pada siakad.krs (_validate_rules)</field>
+    </record>
+    <record id="req_r05" model="siakad.requirement">
+        <field name="code">R05</field><field name="process">krs</field><field name="name">Verifikasi KRS oleh admin atau dosen wali</field>
+        <field name="fitgap">config</field><field name="approach">Tahapan (draft, diajukan, disetujui) dan persetujuan berbasis peran</field>
+    </record>
+    <record id="req_r06" model="siakad.requirement">
+        <field name="code">R06</field><field name="process">presensi</field><field name="name">Jadwal pertemuan kelas</field>
+        <field name="fitgap">config</field><field name="approach">Jadwal kelas (hari, jam, ruang) dan daftar pertemuan (setara Calendar/Events)</field>
+    </record>
+    <record id="req_r07" model="siakad.requirement">
+        <field name="code">R07</field><field name="process">presensi</field><field name="name">Pencatatan kehadiran mahasiswa per pertemuan</field>
+        <field name="fitgap">gap</field><field name="approach">Model kustom siakad.meeting dan siakad.attendance</field>
+    </record>
+    <record id="req_r08" model="siakad.requirement">
+        <field name="code">R08</field><field name="process">presensi</field><field name="name">Rekap presensi dan batas kehadiran</field>
+        <field name="fitgap">config</field><field name="approach">Rekap presentase kehadiran per peserta dan laporan pivot</field>
+    </record>
+    <record id="req_r09" model="siakad.requirement">
+        <field name="code">R09</field><field name="process">nilai</field><field name="name">Input nilai komponen per kelas</field>
+        <field name="fitgap">gap</field><field name="approach">Komponen tugas, UTS, UAS pada siakad.krs.line dengan bobot per kelas</field>
+    </record>
+    <record id="req_r10" model="siakad.requirement">
+        <field name="code">R10</field><field name="process">nilai</field><field name="name">Perhitungan nilai akhir dan konversi huruf</field>
+        <field name="fitgap">gap</field><field name="approach">Aturan penilaian kustom (siakad.grade.scale)</field>
+    </record>
+    <record id="req_r11" model="siakad.requirement">
+        <field name="code">R11</field><field name="process">nilai</field><field name="name">Penutupan periode nilai</field>
+        <field name="fitgap">config</field><field name="approach">Tahapan periode dan penguncian nilai</field>
+    </record>
+    <record id="req_r12" model="siakad.requirement">
+        <field name="code">R12</field><field name="process">nilai</field><field name="name">Laporan KHS dan transkrip</field>
+        <field name="fitgap">config</field><field name="approach">Laporan QWeb</field>
+    </record>
+    <record id="task_r01" model="project.task">
+        <field name="name">R01 Master data mata kuliah, kelas, dan dosen</field><field name="project_id" ref="project_siakad"/>
+        <field name="stage_id" ref="stage_backlog"/><field name="sprint_id" ref="sprint_s1"/>
+        <field name="requirement_id" ref="req_r01"/><field name="date_deadline">2026-12-04 12:00:00</field>
+    </record>
+    <record id="task_r02" model="project.task">
+        <field name="name">R02 Akun dan hak akses per peran</field><field name="project_id" ref="project_siakad"/>
+        <field name="stage_id" ref="stage_backlog"/><field name="sprint_id" ref="sprint_s1"/>
+        <field name="requirement_id" ref="req_r02"/><field name="date_deadline">2026-12-04 12:00:00</field>
+    </record>
+    <record id="task_r03" model="project.task">
+        <field name="name">R03 Pengisian KRS oleh mahasiswa</field><field name="project_id" ref="project_siakad"/>
+        <field name="stage_id" ref="stage_backlog"/><field name="sprint_id" ref="sprint_s2"/>
+        <field name="requirement_id" ref="req_r03"/><field name="date_deadline">2026-12-18 12:00:00</field>
+    </record>
+    <record id="task_r04" model="project.task">
+        <field name="name">R04 Validasi batas SKS dan prasyarat</field><field name="project_id" ref="project_siakad"/>
+        <field name="stage_id" ref="stage_backlog"/><field name="sprint_id" ref="sprint_s2"/>
+        <field name="requirement_id" ref="req_r04"/><field name="date_deadline">2026-12-18 12:00:00</field>
+    </record>
+    <record id="task_r05" model="project.task">
+        <field name="name">R05 Verifikasi KRS oleh admin atau dosen wali</field><field name="project_id" ref="project_siakad"/>
+        <field name="stage_id" ref="stage_backlog"/><field name="sprint_id" ref="sprint_s2"/>
+        <field name="requirement_id" ref="req_r05"/><field name="date_deadline">2026-12-18 12:00:00</field>
+    </record>
+    <record id="task_r06" model="project.task">
+        <field name="name">R06 Jadwal pertemuan kelas</field><field name="project_id" ref="project_siakad"/>
+        <field name="stage_id" ref="stage_backlog"/><field name="sprint_id" ref="sprint_s3"/>
+        <field name="requirement_id" ref="req_r06"/><field name="date_deadline">2027-01-01 12:00:00</field>
+    </record>
+    <record id="task_r07" model="project.task">
+        <field name="name">R07 Pencatatan kehadiran mahasiswa per pertemuan</field><field name="project_id" ref="project_siakad"/>
+        <field name="stage_id" ref="stage_backlog"/><field name="sprint_id" ref="sprint_s3"/>
+        <field name="requirement_id" ref="req_r07"/><field name="date_deadline">2027-01-01 12:00:00</field>
+    </record>
+    <record id="task_r08" model="project.task">
+        <field name="name">R08 Rekap presensi dan batas kehadiran</field><field name="project_id" ref="project_siakad"/>
+        <field name="stage_id" ref="stage_backlog"/><field name="sprint_id" ref="sprint_s3"/>
+        <field name="requirement_id" ref="req_r08"/><field name="date_deadline">2027-01-01 12:00:00</field>
+    </record>
+    <record id="task_r09" model="project.task">
+        <field name="name">R09 Input nilai komponen per kelas</field><field name="project_id" ref="project_siakad"/>
+        <field name="stage_id" ref="stage_backlog"/><field name="sprint_id" ref="sprint_s4"/>
+        <field name="requirement_id" ref="req_r09"/><field name="date_deadline">2027-01-15 12:00:00</field>
+    </record>
+    <record id="task_r10" model="project.task">
+        <field name="name">R10 Perhitungan nilai akhir dan konversi huruf</field><field name="project_id" ref="project_siakad"/>
+        <field name="stage_id" ref="stage_backlog"/><field name="sprint_id" ref="sprint_s4"/>
+        <field name="requirement_id" ref="req_r10"/><field name="date_deadline">2027-01-15 12:00:00</field>
+    </record>
+    <record id="task_r11" model="project.task">
+        <field name="name">R11 Penutupan periode nilai</field><field name="project_id" ref="project_siakad"/>
+        <field name="stage_id" ref="stage_backlog"/><field name="sprint_id" ref="sprint_s4"/>
+        <field name="requirement_id" ref="req_r11"/><field name="date_deadline">2027-01-15 12:00:00</field>
+    </record>
+    <record id="task_r12" model="project.task">
+        <field name="name">R12 Laporan KHS dan transkrip</field><field name="project_id" ref="project_siakad"/>
+        <field name="stage_id" ref="stage_backlog"/><field name="sprint_id" ref="sprint_s4"/>
+        <field name="requirement_id" ref="req_r12"/><field name="date_deadline">2027-01-15 12:00:00</field>
+    </record>
+    <record id="test_krs_01" model="siakad.test.case">
+        <field name="code">KRS-01</field><field name="feature">krs</field>
+        <field name="input_desc">Mahasiswa memilih kelas yang valid dan mengajukan KRS</field><field name="expected">KRS tersimpan dengan status diajukan</field>
+        <field name="sprint_id" ref="sprint_s2"/>
+    </record>
+    <record id="test_krs_02" model="siakad.test.case">
+        <field name="code">KRS-02</field><field name="feature">krs</field>
+        <field name="input_desc">Total SKS yang dipilih melebihi batas</field><field name="expected">KRS ditolak dengan pesan kesalahan</field>
+        <field name="sprint_id" ref="sprint_s2"/>
+    </record>
+    <record id="test_krs_03" model="siakad.test.case">
+        <field name="code">KRS-03</field><field name="feature">akses</field>
+        <field name="input_desc">Mahasiswa membuka KRS mahasiswa lain</field><field name="expected">Akses ditolak</field>
+        <field name="sprint_id" ref="sprint_s2"/>
+    </record>
+    <record id="test_prs_01" model="siakad.test.case">
+        <field name="code">PRS-01</field><field name="feature">presensi</field>
+        <field name="input_desc">Dosen mengisi presensi satu pertemuan pada kelas yang diampu</field><field name="expected">Presensi tersimpan dan tampil pada rekap</field>
+        <field name="sprint_id" ref="sprint_s3"/>
+    </record>
+    <record id="test_prs_02" model="siakad.test.case">
+        <field name="code">PRS-02</field><field name="feature">akses</field>
+        <field name="input_desc">Dosen mengisi presensi pada kelas yang tidak diampu</field><field name="expected">Akses ditolak</field>
+        <field name="sprint_id" ref="sprint_s3"/>
+    </record>
+    <record id="test_nil_01" model="siakad.test.case">
+        <field name="code">NIL-01</field><field name="feature">nilai</field>
+        <field name="input_desc">Dosen menginput nilai komponen dalam rentang 0 sampai 100</field><field name="expected">Nilai akhir dan nilai huruf terhitung</field>
+        <field name="sprint_id" ref="sprint_s4"/>
+    </record>
+    <record id="test_nil_02" model="siakad.test.case">
+        <field name="code">NIL-02</field><field name="feature">nilai</field>
+        <field name="input_desc">Dosen menginput nilai di luar rentang 0 sampai 100</field><field name="expected">Masukan ditolak dengan pesan kesalahan</field>
+        <field name="sprint_id" ref="sprint_s4"/>
+    </record>
+    <record id="test_nil_03" model="siakad.test.case">
+        <field name="code">NIL-03</field><field name="feature">nilai</field>
+        <field name="input_desc">Dosen mengubah nilai setelah admin menutup periode nilai</field><field name="expected">Perubahan ditolak</field>
+        <field name="sprint_id" ref="sprint_s4"/>
+    </record>
+</odoo>

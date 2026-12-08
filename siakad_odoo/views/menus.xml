@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_siakad_root" name="SIAKAD" sequence="30" web_icon="siakad_odoo,static/description/icon.png"
+              groups="group_siakad_student,group_siakad_lecturer,group_siakad_admin,group_siakad_dev"/>
+
+    <!-- Akademik (admin) -->
+    <menuitem id="menu_academic" name="Akademik" parent="menu_siakad_root" sequence="10" groups="group_siakad_admin"/>
+    <menuitem id="menu_period" name="Periode Akademik" parent="menu_academic" action="action_period" sequence="10"/>
+    <menuitem id="menu_course" name="Mata Kuliah" parent="menu_academic" action="action_course" sequence="20"/>
+    <menuitem id="menu_class" name="Kelas" parent="menu_academic" action="action_class" sequence="30"/>
+    <menuitem id="menu_lecturer" name="Dosen" parent="menu_academic" action="action_lecturer" sequence="40"/>
+    <menuitem id="menu_student" name="Mahasiswa" parent="menu_academic" action="action_student" sequence="50"/>
+    <menuitem id="menu_scale" name="Skala Nilai" parent="menu_academic" action="action_scale" sequence="60"/>
+
+    <!-- KRS -->
+    <menuitem id="menu_krs_root" name="KRS" parent="menu_siakad_root" sequence="20"/>
+    <menuitem id="menu_krs" name="KRS" parent="menu_krs_root" action="action_krs" sequence="10"/>
+    <menuitem id="menu_krs_verify" name="Verifikasi KRS" parent="menu_krs_root" action="action_krs_verify" sequence="20"
+              groups="group_siakad_lecturer"/>
+
+    <!-- Perkuliahan -->
+    <menuitem id="menu_teaching" name="Perkuliahan" parent="menu_siakad_root" sequence="30"
+              groups="group_siakad_lecturer,group_siakad_student"/>
+    <menuitem id="menu_meeting" name="Pertemuan &amp; Presensi" parent="menu_teaching" action="action_meeting" sequence="10"
+              groups="group_siakad_lecturer"/>
+    <menuitem id="menu_attendance_report" name="Rekap Presensi" parent="menu_teaching" action="action_attendance_report" sequence="20"/>
+
+    <!-- Penilaian -->
+    <menuitem id="menu_grading" name="Penilaian" parent="menu_siakad_root" sequence="40"/>
+    <menuitem id="menu_grade_input" name="Input Nilai" parent="menu_grading" action="action_grade_input" sequence="10"
+              groups="group_siakad_lecturer"/>
+    <menuitem id="menu_my_grades" name="Nilai Saya" parent="menu_grading" action="action_my_grades" sequence="20"
+              groups="group_siakad_student"/>
+
+    <!-- Pengembangan (Scrum-Kanban, penelitian) -->
+    <menuitem id="menu_dev" name="Pengembangan" parent="menu_siakad_root" sequence="90" groups="group_siakad_dev"/>
+    <menuitem id="menu_requirement" name="Fit/Gap Kebutuhan" parent="menu_dev" action="action_requirement" sequence="10"/>
+    <menuitem id="menu_sprint" name="Sprint" parent="menu_dev" action="action_sprint" sequence="20"/>
+    <menuitem id="menu_kanban" name="Papan Kanban" parent="menu_dev" action="action_siakad_kanban" sequence="30"/>
+    <menuitem id="menu_task_analysis" name="Analisis Sprint" parent="menu_dev" action="action_siakad_task_analysis" sequence="40"/>
+    <menuitem id="menu_test_case" name="Kasus Uji Black Box" parent="menu_dev" action="action_test_case" sequence="50"/>
+    <menuitem id="menu_eval" name="Evaluasi Berbasis Tugas" parent="menu_dev" action="action_eval" sequence="60"/>
+</odoo>

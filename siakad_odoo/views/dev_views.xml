@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Fit/Gap -->
+    <record id="view_requirement_list" model="ir.ui.view">
+        <field name="name">siakad.requirement.list</field>
+        <field name="model">siakad.requirement</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" decoration-danger="fitgap == 'gap'" decoration-success="fitgap == 'fit'">
+                <field name="code"/><field name="process"/><field name="name"/>
+                <field name="fitgap"/><field name="approach"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_requirement_form" model="ir.ui.view">
+        <field name="name">siakad.requirement.form</field>
+        <field name="model">siakad.requirement</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group><field name="code"/><field name="name"/><field name="process"/></group>
+                        <group><field name="fitgap"/><field name="approach"/></group>
+                    </group>
+                    <field name="notes" placeholder="Catatan analisis"/>
+                    <field name="task_ids" readonly="1"><list><field name="name"/><field name="sprint_id"/><field name="stage_id"/></list></field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_requirement_pivot" model="ir.ui.view">
+        <field name="name">siakad.requirement.pivot</field>
+        <field name="model">siakad.requirement</field>
+        <field name="arch" type="xml">
+            <pivot string="Ringkasan Fit/Gap (RQ1)">
+                <field name="process" type="row"/>
+                <field name="pct_fit" type="measure"/>
+                <field name="pct_config" type="measure"/>
+                <field name="pct_gap" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_requirement_graph" model="ir.ui.view">
+        <field name="name">siakad.requirement.graph</field>
+        <field name="model">siakad.requirement</field>
+        <field name="arch" type="xml">
+            <graph type="pie" string="Fit/Gap">
+                <field name="fitgap"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_requirement_search" model="ir.ui.view">
+        <field name="name">siakad.requirement.search</field>
+        <field name="model">siakad.requirement</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="code"/><field name="name"/>
+                <filter name="gap" string="Gap" domain="[('fitgap', '=', 'gap')]"/>
+                <separator/>
+                <filter name="by_process" string="Proses" context="{'group_by': 'process'}"/>
+                    <filter name="by_fitgap" string="Status Fit/Gap" context="{'group_by': 'fitgap'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_requirement" model="ir.actions.act_window">
+        <field name="name">Fit/Gap Kebutuhan</field>
+        <field name="res_model">siakad.requirement</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+    </record>
+
+    <!-- Sprint -->
+    <record id="view_sprint_list" model="ir.ui.view">
+        <field name="name">siakad.sprint.list</field>
+        <field name="model">siakad.sprint</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/><field name="date_start"/><field name="date_end"/>
+                <field name="task_count"/><field name="done_count"/><field name="late_count"/>
+                <field name="carried_count"/><field name="avg_delay"/><field name="completion_pct"/>
+                <field name="state" widget="badge" decoration-info="state == 'active'" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_sprint_form" model="ir.ui.view">
+        <field name="name">siakad.sprint.form</field>
+        <field name="model">siakad.sprint</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" type="object" string="Mulai Sprint" class="btn-primary" invisible="state != 'planned'"/>
+                    <button name="action_finish" type="object" string="Selesaikan Sprint" class="btn-primary" invisible="state != 'active'"
+                            confirm="Tugas yang belum selesai akan dipindahkan ke sprint berikutnya. Lanjutkan?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_tasks" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <field name="task_count" widget="statinfo" string="Tugas"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group><field name="name"/><field name="project_id"/></group>
+                        <group><field name="date_start"/><field name="date_end"/></group>
+                    </group>
+                    <group string="Ringkasan Realisasi (RQ2)">
+                        <group>
+                            <field name="task_count"/><field name="done_count"/><field name="completion_pct"/>
+                        </group>
+                        <group>
+                            <field name="late_count"/><field name="carried_count"/><field name="avg_delay"/>
+                        </group>
+                    </group>
+                    <field name="goal" placeholder="Sprint goal"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_sprint" model="ir.actions.act_window">
+        <field name="name">Sprint</field>
+        <field name="res_model">siakad.sprint</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Kasus uji Black Box -->
+    <record id="view_test_case_list" model="ir.ui.view">
+        <field name="name">siakad.test.case.list</field>
+        <field name="model">siakad.test.case</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="result == 'fail'" decoration-success="result == 'pass'">
+                <field name="code"/><field name="feature"/><field name="input_desc"/><field name="expected"/>
+                <field name="result"/><field name="tested_on"/><field name="sprint_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_test_case_form" model="ir.ui.view">
+        <field name="name">siakad.test.case.form</field>
+        <field name="model">siakad.test.case</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_pass" type="object" string="Berhasil" class="btn-primary" invisible="result == 'pass'"/>
+                    <button name="action_fail" type="object" string="Gagal" invisible="result == 'fail'"/>
+                    <button name="action_create_fix_task" type="object" string="Buat Tugas Perbaikan" invisible="result != 'fail' or fix_task_id"/>
+                    <field name="result" widget="statusbar" statusbar_visible="pending,pass,fail"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_fix_task" type="object" class="oe_stat_button" icon="fa-wrench" invisible="not fix_task_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Tugas Perbaikan</span></div>
+                        </button>
+                    </div>
+                    <group>
+                        <group><field name="code"/><field name="feature"/></group>
+                        <group><field name="tested_on"/><field name="sprint_id"/><field name="fix_task_id" invisible="1"/></group>
+                    </group>
+                    <group>
+                        <field name="input_desc"/><field name="expected"/><field name="note"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_test_case_graph" model="ir.ui.view">
+        <field name="name">siakad.test.case.graph</field>
+        <field name="model">siakad.test.case</field>
+        <field name="arch" type="xml">
+            <graph type="bar" string="Hasil Uji Black Box">
+                <field name="feature"/><field name="result"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_test_case" model="ir.actions.act_window">
+        <field name="name">Kasus Uji Black Box</field>
+        <field name="res_model">siakad.test.case</field>
+        <field name="view_mode">list,form,graph</field>
+    </record>
+
+    <!-- Evaluasi berbasis tugas -->
+    <record id="view_eval_list" model="ir.ui.view">
+        <field name="name">siakad.eval.session.list</field>
+        <field name="model">siakad.eval.session</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="date"/><field name="participant"/><field name="role"/><field name="task"/>
+                <field name="status"/><field name="duration_sec" sum="Total"/>
+                <field name="difficulty"/><field name="sus_score" optional="show"/><field name="note"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_eval_pivot" model="ir.ui.view">
+        <field name="name">siakad.eval.session.pivot</field>
+        <field name="model">siakad.eval.session</field>
+        <field name="arch" type="xml">
+            <pivot string="Hasil Uji Berbasis Tugas (RQ3)">
+                <field name="role" type="row"/>
+                <field name="pct_independent" type="measure"/>
+                <field name="pct_assisted" type="measure"/>
+                <field name="pct_failed" type="measure"/>
+                <field name="duration_sec" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_eval_graph" model="ir.ui.view">
+        <field name="name">siakad.eval.session.graph</field>
+        <field name="model">siakad.eval.session</field>
+        <field name="arch" type="xml">
+            <graph type="bar" string="Kelompok Kesulitan (RQ4)">
+                <field name="difficulty"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_eval_search" model="ir.ui.view">
+        <field name="name">siakad.eval.session.search</field>
+        <field name="model">siakad.eval.session</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="participant"/><field name="note"/>
+                <separator/>
+                <filter name="by_role" string="Peran" context="{'group_by': 'role'}"/>
+                    <filter name="by_task" string="Tugas" context="{'group_by': 'task'}"/>
+                    <filter name="by_diff" string="Kelompok Kesulitan" context="{'group_by': 'difficulty'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_eval" model="ir.actions.act_window">
+        <field name="name">Evaluasi Berbasis Tugas</field>
+        <field name="res_model">siakad.eval.session</field>
+        <field name="view_mode">list,pivot,graph</field>
+    </record>
+</odoo>
